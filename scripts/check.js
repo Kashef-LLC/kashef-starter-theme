@@ -19,9 +19,22 @@ for (const needle of ['@import', '<', '\\', 'expression(', 'javascript:']) {
 for (const match of css.matchAll(/url\(\s*['"]?([^'")]*)/gi)) {
   if (!match[1].startsWith('data:')) problems.push('url() can only hold data: images or fonts.');
 }
+// Split a selector list on top-level commas only, so ":where(h1, h2)" stays one selector.
+const topLevel = (list) => {
+  const parts = [''];
+  let depth = 0;
+  for (const char of list) {
+    depth += '(['.includes(char) ? 1 : ')]'.includes(char) ? -1 : 0;
+    if (char === ',' && depth === 0) parts.push('');
+    else parts[parts.length - 1] += char;
+  }
+  return parts.map((part) => part.trim());
+};
 const scope = [`[data-site-theme='${theme.key}']`, `[data-site-theme="${theme.key}"]`];
-for (const match of css.matchAll(/(^|})\s*([^@{}][^{}]*)\{/g)) {
-  for (const selector of match[2].split(',').map((part) => part.trim())) {
+for (const match of css.matchAll(/(?:^|[{};])([^{};]+)\{/g)) {
+  const prelude = match[1].trim();
+  if (prelude.startsWith('@')) continue;
+  for (const selector of topLevel(prelude)) {
     if (/^(from|to|\d+%)$/.test(selector)) continue;
     if (!scope.some((prefix) => selector.startsWith(prefix))) problems.push(`Start "${selector}" with ${scope[0]}.`);
   }

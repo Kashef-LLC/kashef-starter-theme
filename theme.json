@@ -1,55 +1,36 @@
 {
     "key": "my-theme",
     "version": "1.0.0",
-    "name": {
-        "en": "My Theme",
-        "ar": "قالبي"
-    },
+    "name": { "en": "My Theme", "ar": "قالبي" },
     "description": {
-        "en": "Describe your theme for lab owners in one or two sentences.",
-        "ar": "صف قالبك لأصحاب المعامل في جملة أو جملتين."
+        "en": "A showcase theme: soft surfaces, rounded cards, a split banner and gentle motion. Change any value to make it yours.",
+        "ar": "قالب للعرض: أسطح ناعمة وبطاقات مستديرة وواجهة رئيسية مقسومة وحركة هادئة. غيّر أي قيمة ليصبح قالبك."
     },
-    "preview": {
-        "colors": [
-            "#FFFFFF",
-            "#F5F8FA",
-            "#0F9A8A",
-            "#E09A22"
-        ]
-    },
+    "preview": { "colors": ["#FBFAF7", "#F1EEE7", "#2F6F62", "#D9822B"] },
     "fonts": {
-        "heading": {
-            "en": "Inter",
-            "ar": "IBM Plex Sans Arabic"
-        },
-        "body": {
-            "en": "Inter",
-            "ar": "IBM Plex Sans Arabic"
-        },
+        "heading": { "en": "Outfit", "ar": "Cairo" },
+        "body": { "en": "Inter", "ar": "Cairo" },
         "googleFontsUrl": {
-            "en": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap",
-            "ar": "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap"
+            "en": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;600;700&display=swap",
+            "ar": "https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap"
         }
     },
     "tokens": {
-        "radius": "0.75rem",
-        "radiusLg": "1rem",
-        "shadow": "0 1px 2px rgb(15 23 42 / 0.04), 0 2px 6px rgb(15 23 42 / 0.05)",
-        "background": "#F7F9FB",
+        "radius": "0.875rem",
+        "radiusLg": "1.5rem",
+        "shadow": "0 1px 2px rgb(20 33 30 / 0.05), 0 12px 32px -18px rgb(20 33 30 / 0.28)",
+        "background": "#FBFAF7",
         "surface": "#FFFFFF",
-        "surfaceAlt": "#EEF3F6",
-        "surfaceContrast": "#0F2A33",
-        "text": "#0F172A",
-        "textContrast": "#F1F7F9",
-        "muted": "#5B6B7B",
-        "border": "#E1E8EE",
+        "surfaceAlt": "#F1EEE7",
+        "surfaceContrast": "#14211E",
+        "text": "#1C2422",
+        "textContrast": "#F4F7F6",
+        "muted": "#5F6B68",
+        "border": "#E4DFD5",
         "heroStyle": "split",
-        "headerStyle": "solid",
-        "cardStyle": "outlined",
-        "buttonShape": "rounded"
+        "headerStyle": "glass",
+        "cardStyle": "soft",
+        "buttonShape": "pill"
     },
-    "defaults": {
-        "primary": "#0F9A8A",
-        "secondary": "#E09A22"
-    }
+    "defaults": { "primary": "#2F6F62", "secondary": "#D9822B" }
 }

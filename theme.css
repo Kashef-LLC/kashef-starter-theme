@@ -1,13 +1,237 @@
-/* Every selector starts with your theme key. Kashef refuses anything else, @import, and url() other than data:. */
+/*
+ * My Theme — a Kashef website theme that shows every place you can style.
+ *
+ * Rules Kashef checks when you upload:
+ *   - Every selector starts with [data-site-theme='my-theme'] (your key). The CLI renames it for you.
+ *   - Allowed at-rules: @media, @supports, @container, @layer, @keyframes, @font-face. No @import.
+ *   - url() only holds embedded data: images or fonts. Nothing loads from other addresses.
+ *   - No backslashes, no nested rules, no "<", and the file stays under 100 KB.
+ *
+ * Variables Kashef sets for you (from theme.json and the lab's own brand colours):
+ *   Brand ......... --site-primary, --site-primary-50 … --site-primary-900, --site-primary-text,
+ *                   --site-primary-foreground, --site-secondary, --site-secondary-foreground
+ *   Surfaces ...... --site-bg, --site-surface, --site-surface-alt, --site-surface-contrast, --site-border
+ *   Text .......... --site-text, --site-text-contrast, --site-muted
+ *   Shape ......... --site-radius, --site-radius-lg, --site-shadow
+ *   Fonts ......... --site-font-heading, --site-font-body
+ *   States ........ --site-success, --site-warning, --site-danger, --site-info
+ *
+ * Always use the brand variables for colour that should follow the lab, so every lab keeps its own identity.
+ */
+
+/* ── 1. Page and typography ─────────────────────────────────────────────────────────────────────────────── */
+
+/* The whole page: a soft wash of the lab's brand colour behind the first screen. */
+[data-site-theme='my-theme'] .site-body {
+    background:
+        radial-gradient(48rem 22rem at 100% 0%, color-mix(in oklab, var(--site-primary) 8%, transparent), transparent 70%),
+        var(--site-bg);
+}
+
+/* Page wrapper and main content area. */
+[data-site-theme='my-theme'] .site-page,
+[data-site-theme='my-theme'] .site-main {
+    color: var(--site-text);
+}
+
+/* Every heading, and the title of each home page section. */
+[data-site-theme='my-theme'] :where(h1, h2, h3),
+[data-site-theme='my-theme'] .site-heading {
+    font-family: var(--site-font-heading);
+    font-weight: 650;
+    letter-spacing: -0.015em;
+}
+
+[data-site-theme='my-theme'] .site-section-title {
+    text-wrap: balance;
+}
+
+/* Arabic headings read best without letter spacing. */
+[data-site-theme='my-theme'] :lang(ar) .site-heading,
+[data-site-theme='my-theme'] .site-heading:lang(ar) {
+    letter-spacing: 0;
+}
+
+/* Long text: blog posts, test details and pages written by the lab. */
+[data-site-theme='my-theme'] .site-prose a {
+    color: var(--site-primary-text);
+    text-underline-offset: 0.2em;
+}
+
+[data-site-theme='my-theme'] .site-prose blockquote {
+    border-inline-start: 3px solid var(--site-secondary);
+    padding-inline-start: 1rem;
+    color: var(--site-muted);
+}
+
+/* ── 2. Header, footer and the patient app's bottom bar ─────────────────────────────────────────────────── */
+
+[data-site-theme='my-theme'] .site-header {
+    border-bottom: 1px solid var(--site-border);
+}
+
+/* Frosted header only where the browser supports it; others keep the solid surface. */
+@supports (backdrop-filter: blur(8px)) {
+    [data-site-theme='my-theme'] .site-header {
+        background: color-mix(in oklab, var(--site-surface) 82%, transparent);
+        backdrop-filter: saturate(1.4) blur(12px);
+    }
+}
+
+[data-site-theme='my-theme'] .site-footer {
+    background: var(--site-surface-contrast);
+    color: var(--site-text-contrast);
+}
+
+/* The bottom navigation of the installed patient app on phones. */
+[data-site-theme='my-theme'] .site-bottom-bar {
+    border-top: 1px solid var(--site-border);
+    box-shadow: 0 -8px 24px -20px rgb(20 33 30 / 0.4);
+}
+
+/* ── 3. The main banner (hero) and its three styles ─────────────────────────────────────────────────────── */
+
 [data-site-theme='my-theme'] .site-hero {
     border-radius: var(--site-radius-lg);
-    background: linear-gradient(180deg, var(--site-surface-alt), var(--site-bg));
+    overflow: hidden;
+}
+
+/* "split": text on one side, picture on the other (tokens.heroStyle in theme.json picks the default). */
+[data-site-theme='my-theme'] .site-hero[data-hero-style='split'] .site-hero-media {
+    border-radius: var(--site-radius-lg);
+    box-shadow: var(--site-shadow);
+}
+
+/* "centered": everything in the middle. */
+[data-site-theme='my-theme'] .site-hero[data-hero-style='centered'] {
+    background: var(--site-surface-alt);
+}
+
+/* "immersive": a full picture with text on top. */
+[data-site-theme='my-theme'] .site-hero[data-hero-style='immersive'] .site-heading {
+    text-shadow: 0 2px 18px rgb(0 0 0 / 0.35);
+}
+
+/* The small line above the banner title, with an embedded dot pattern (a data: image is allowed). */
+[data-site-theme='my-theme'] .site-eyebrow {
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    color: var(--site-primary-text);
+    background:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Ccircle cx='1' cy='1' r='1' fill='%232F6F62' fill-opacity='.18'/%3E%3C/svg%3E"),
+        var(--site-primary-50);
+}
+
+/* ── 4. Home page sections and their backgrounds ────────────────────────────────────────────────────────── */
+
+/* A section on the lab's "tint" background. */
+[data-site-theme='my-theme'] [data-tone='alt'] {
+    background: var(--site-surface-alt);
+}
+
+/* A section on the lab's brand colour. */
+[data-site-theme='my-theme'] [data-tone='primary'] .site-heading {
+    color: var(--site-primary-foreground);
+}
+
+/* One section type: hero, highlights, booking, featured_tests, offers, packages, how_it_works, stats,
+   testimonials, rating_summary, branches, faq, blog_latest, portal_cta, contact_strip, and more. */
+[data-site-theme='my-theme'] [data-section-type='stats'] .site-card {
+    text-align: center;
+}
+
+[data-site-theme='my-theme'] [data-section-type='faq'] .site-card {
+    box-shadow: none;
+    border: 1px solid var(--site-border);
+}
+
+/* ── 5. Cards ───────────────────────────────────────────────────────────────────────────────────────────── */
+
+[data-site-theme='my-theme'] .site-card {
+    border-radius: var(--site-radius);
+    box-shadow: var(--site-shadow);
+    transition: transform 200ms ease-out, box-shadow 200ms ease-out;
 }
 
 [data-site-theme='my-theme'] .site-card:hover {
-    border-color: color-mix(in oklab, var(--site-primary) 35%, var(--site-border));
+    transform: translateY(-2px);
 }
 
-[data-site-theme='my-theme'] :lang(ar) .site-heading {
-    letter-spacing: 0;
+[data-site-theme='my-theme'] .site-card:focus-within {
+    outline: 2px solid var(--site-primary);
+    outline-offset: 2px;
+}
+
+/* ── 6. Buttons ─────────────────────────────────────────────────────────────────────────────────────────── */
+
+[data-site-theme='my-theme'] .site-btn {
+    font-weight: 600;
+}
+
+[data-site-theme='my-theme'] .site-btn-primary {
+    box-shadow: 0 8px 20px -12px var(--site-primary);
+}
+
+[data-site-theme='my-theme'] .site-btn-secondary {
+    background: var(--site-secondary);
+    color: var(--site-secondary-foreground);
+}
+
+[data-site-theme='my-theme'] .site-btn-outline {
+    border-color: var(--site-border);
+}
+
+[data-site-theme='my-theme'] .site-btn-ghost:hover {
+    background: var(--site-primary-50);
+}
+
+[data-site-theme='my-theme'] .site-btn:focus-visible {
+    outline: 2px solid var(--site-primary);
+    outline-offset: 3px;
+}
+
+/* ── 7. Chips and badges ────────────────────────────────────────────────────────────────────────────────── */
+
+/* Filters such as test categories. */
+[data-site-theme='my-theme'] .site-chip {
+    border-color: var(--site-border);
+}
+
+/* Small labels such as "Offer" or "Popular". */
+[data-site-theme='my-theme'] .site-badge {
+    letter-spacing: 0.02em;
+}
+
+/* ── 8. Results in the patient app ──────────────────────────────────────────────────────────────────────── */
+
+/* A result outside its reference range carries data-flag. Keep it easy to spot, never alarming. */
+[data-site-theme='my-theme'] [data-flag] {
+    border-inline-start: 3px solid var(--site-warning);
+}
+
+/* ── 9. Motion, wide screens and reduced motion ─────────────────────────────────────────────────────────── */
+
+@keyframes my-theme-rise {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* Animate only for visitors who did not ask the device for less motion. */
+@media (prefers-reduced-motion: no-preference) {
+    [data-site-theme='my-theme'] .site-hero .site-heading {
+        animation: my-theme-rise 500ms ease-out both;
+    }
+}
+
+/* More breathing room on tablets and computers. */
+@media (min-width: 768px) {
+    [data-site-theme='my-theme'] .site-hero {
+        padding-block: 1rem;
+    }
 }
