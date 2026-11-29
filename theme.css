@@ -1,0 +1,13 @@
+/* Every selector starts with your theme key. Kashef refuses anything else, @import, and url() other than data:. */
+[data-site-theme='my-theme'] .site-hero {
+    border-radius: var(--site-radius-lg);
+    background: linear-gradient(180deg, var(--site-surface-alt), var(--site-bg));
+}
+
+[data-site-theme='my-theme'] .site-card:hover {
+    border-color: color-mix(in oklab, var(--site-primary) 35%, var(--site-border));
+}
+
+[data-site-theme='my-theme'] :lang(ar) .site-heading {
+    letter-spacing: 0;
+}

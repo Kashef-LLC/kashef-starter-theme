@@ -1,0 +1,55 @@
+{
+    "key": "my-theme",
+    "version": "1.0.0",
+    "name": {
+        "en": "My Theme",
+        "ar": "قالبي"
+    },
+    "description": {
+        "en": "Describe your theme for lab owners in one or two sentences.",
+        "ar": "صف قالبك لأصحاب المعامل في جملة أو جملتين."
+    },
+    "preview": {
+        "colors": [
+            "#FFFFFF",
+            "#F5F8FA",
+            "#0F9A8A",
+            "#E09A22"
+        ]
+    },
+    "fonts": {
+        "heading": {
+            "en": "Inter",
+            "ar": "IBM Plex Sans Arabic"
+        },
+        "body": {
+            "en": "Inter",
+            "ar": "IBM Plex Sans Arabic"
+        },
+        "googleFontsUrl": {
+            "en": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap",
+            "ar": "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap"
+        }
+    },
+    "tokens": {
+        "radius": "0.75rem",
+        "radiusLg": "1rem",
+        "shadow": "0 1px 2px rgb(15 23 42 / 0.04), 0 2px 6px rgb(15 23 42 / 0.05)",
+        "background": "#F7F9FB",
+        "surface": "#FFFFFF",
+        "surfaceAlt": "#EEF3F6",
+        "surfaceContrast": "#0F2A33",
+        "text": "#0F172A",
+        "textContrast": "#F1F7F9",
+        "muted": "#5B6B7B",
+        "border": "#E1E8EE",
+        "heroStyle": "split",
+        "headerStyle": "solid",
+        "cardStyle": "outlined",
+        "buttonShape": "rounded"
+    },
+    "defaults": {
+        "primary": "#0F9A8A",
+        "secondary": "#E09A22"
+    }
+}
